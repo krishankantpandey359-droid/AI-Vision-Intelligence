@@ -9,6 +9,9 @@ on:
       - "data/**"
       - "models/gesture_random_forest.pkl"
       - ".github/workflows/python-checks.yml"
+      - ".gitignore"
+      - "README.md"
+      - "logs/**"
   push:
     branches: [main]
     paths:

@@ -19,3 +19,15 @@ dist/
 
 # Virtual environment
 venv/
+# Local environment files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Notebook and runtime artifacts
+.ipynb_checkpoints/
+logs/

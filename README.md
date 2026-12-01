@@ -1,5 +1,10 @@
 # AI Vision Intelligence System
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/workflows/python-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/workflows/python-checks.yml)
+
+
 Hand gesture recognition using MediaPipe hand landmarks and a Random Forest classifier, with a Streamlit analytics dashboard.
 
 ## Project status and scope

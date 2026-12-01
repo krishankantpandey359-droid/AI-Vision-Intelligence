@@ -9,6 +9,9 @@ on:
       - "data/**"
       - "models/gesture_random_forest.pkl"
       - ".github/workflows/python-checks.yml"
+      - ".gitignore"
+      - "README.md"
+      - "logs/**"
   push:
     branches: [main]
     paths:
@@ -26,8 +29,8 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install test dependencies
@@ -82,7 +85,7 @@ jobs:
           assert not app.exception
           PY
       - name: Upload committed and retrained model evaluation reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ai-vision-heldout-evaluation
           path: |

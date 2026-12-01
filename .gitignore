@@ -13,21 +13,28 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Streamlit
 .streamlit/secrets.toml
 
-# Virtual environment
+# Virtual environments
 venv/
-# Local environment files
+.venv/
+
+# Local environment variables and credentials
 .env
 .env.*
 !.env.example
-.venv/
-venv/
-__pycache__/
-*.py[cod]
 
-# Notebook and runtime artifacts
+# Jupyter
 .ipynb_checkpoints/
+
+# Generated runtime prediction logs
 logs/

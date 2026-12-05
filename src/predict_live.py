@@ -23,6 +23,10 @@ ML_MODEL_PATH = PROJECT_ROOT / "models" / "gesture_random_forest.pkl"
 
 LOG_PATH = PROJECT_ROOT / "logs" / "predictions.csv"
 
+from prediction_logging import ensure_prediction_log
+
+ensure_prediction_log(LOG_PATH)
+
 
 # ============================================================
 # LOAD TRAINED ML MODEL
@@ -54,25 +58,8 @@ LOG_INTERVAL = 1.0
 
 
 # ============================================================
-# CREATE LOG FILE IF IT DOES NOT EXIST
+# ENSURE THE LOG FILE AND ITS PARENT DIRECTORY EXIST
 # ============================================================
-
-if not LOG_PATH.exists():
-
-    with open(
-        LOG_PATH,
-        "w",
-        newline="",
-        encoding="utf-8"
-    ) as file:
-
-        writer = csv.writer(file)
-
-        writer.writerow([
-            "timestamp",
-            "gesture",
-            "confidence"
-        ])
 
 
 # ============================================================

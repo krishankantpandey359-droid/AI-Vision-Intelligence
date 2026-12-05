@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 from pathlib import Path
 
+from dashboard.prediction_log import load_prediction_log
+
 
 # ============================================================
 # PAGE CONFIGURATION
@@ -33,41 +35,30 @@ st.subheader("Real-Time Hand Gesture Analytics")
 
 
 # ============================================================
-# CHECK LOG FILE
+# LOAD GENERATED PREDICTION LOG
 # ============================================================
 
-if not LOG_PATH.exists():
-
-    st.warning("Prediction log file not found.")
-
-    st.stop()
-
-
-# ============================================================
-# LOAD DATA
-# ============================================================
-
-df = pd.read_csv(LOG_PATH)
-
-required_columns = {"timestamp", "gesture", "confidence"}
-missing_columns = sorted(required_columns.difference(df.columns))
-if missing_columns:
-    st.error(
-        "Prediction log is missing required columns: "
-        + ", ".join(missing_columns)
+try:
+    df, log_status = load_prediction_log(LOG_PATH)
+except (OSError, UnicodeDecodeError, pd.errors.ParserError, ValueError) as exc:
+    st.error(f"Unable to read prediction log: {exc}")
+    st.info(
+        "Check that logs/predictions.csv is a valid CSV with "
+        "timestamp, gesture, and confidence columns."
     )
     st.stop()
 
-
-# ============================================================
-# CHECK DATA
-# ============================================================
-
-if df.empty:
-
-    st.info("No predictions have been logged yet.")
-
-    st.stop()
+if log_status == "missing":
+    st.info(
+        "No prediction history is available yet. Start the live "
+        "prediction pipeline to create logs/predictions.csv. "
+        "The dashboard is showing its empty state."
+    )
+elif log_status == "empty":
+    st.info(
+        "The prediction log exists but contains no records. "
+        "Run the live prediction pipeline to populate it."
+    )
 
 
 # ============================================================
@@ -99,7 +90,6 @@ df = df.loc[valid_rows].copy()
 
 if df.empty:
     st.info("No valid prediction records are available yet.")
-    st.stop()
 
 
 # ============================================================
@@ -108,15 +98,15 @@ if df.empty:
 
 total_predictions = len(df)
 
-average_confidence = df["confidence"].mean()
+average_confidence = df["confidence"].mean() if not df.empty else 0.0
 
 most_common_gesture = (
     df["gesture"].mode()[0]
-    if not df["gesture"].mode().empty
+    if not df.empty and not df["gesture"].mode().empty
     else "N/A"
 )
 
-latest_gesture = df.iloc[-1]["gesture"]
+latest_gesture = df.iloc[-1]["gesture"] if not df.empty else "N/A"
 
 
 # ============================================================
@@ -164,12 +154,11 @@ with col4:
 
 st.subheader("📊 Gesture Distribution")
 
-gesture_counts = (
-    df["gesture"]
-    .value_counts()
-)
-
-st.bar_chart(gesture_counts)
+if not df.empty:
+    gesture_counts = df["gesture"].value_counts()
+    st.bar_chart(gesture_counts)
+else:
+    st.caption("Gesture distribution will appear after the first prediction.")
 
 
 # ============================================================
@@ -178,9 +167,10 @@ st.bar_chart(gesture_counts)
 
 st.subheader("🎯 Confidence Analysis")
 
-st.line_chart(
-    df["confidence"]
-)
+if not df.empty:
+    st.line_chart(df["confidence"])
+else:
+    st.caption("Confidence history will appear after the first prediction.")
 
 
 # ============================================================
@@ -189,12 +179,11 @@ st.line_chart(
 
 st.subheader("🕒 Recent Predictions")
 
-recent_data = df.tail(20).iloc[::-1]
-
-st.dataframe(
-    recent_data,
-    width='stretch'
-)
+if not df.empty:
+    recent_data = df.tail(20).iloc[::-1]
+    st.dataframe(recent_data, width="stretch")
+else:
+    st.caption("No prediction records are available to display.")
 
 
 # ============================================================

@@ -6,8 +6,10 @@ import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from dashboard.prediction_log import REQUIRED_COLUMNS, load_prediction_log
+from prediction_logging import ensure_prediction_log
 
 
 def test_missing_log_returns_empty_state(tmp_path: Path):
@@ -62,3 +64,30 @@ def test_malformed_schema_is_rejected(tmp_path: Path):
 
     with pytest.raises(ValueError, match="confidence"):
         load_prediction_log(path)
+
+
+
+def test_live_prediction_log_creates_missing_parent_directory(tmp_path: Path):
+    path = tmp_path / "fresh" / "logs" / "predictions.csv"
+
+    created_path = ensure_prediction_log(path)
+
+    assert created_path == path
+    assert path.is_file()
+    assert path.read_text(encoding="utf-8").splitlines() == [
+        "timestamp,gesture,confidence"
+    ]
+
+
+def test_live_prediction_log_preserves_existing_records(tmp_path: Path):
+    path = tmp_path / "logs" / "predictions.csv"
+    path.parent.mkdir(parents=True)
+    original = (
+        "timestamp,gesture,confidence\n"
+        "2026-12-05T10:00:00,fist,92.5\n"
+    )
+    path.write_text(original, encoding="utf-8")
+
+    ensure_prediction_log(path)
+
+    assert path.read_text(encoding="utf-8") == original

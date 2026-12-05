@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from prediction_log import REQUIRED_COLUMNS, load_prediction_log
+from dashboard.prediction_log import REQUIRED_COLUMNS, load_prediction_log
 
 
 def test_missing_log_returns_empty_state(tmp_path: Path):

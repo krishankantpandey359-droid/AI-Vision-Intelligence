@@ -112,7 +112,7 @@ Streamlit analytics dashboard:
 streamlit run dashboard/app.py
 ```
 
-The dashboard reads the committed prediction log. It does not itself access the webcam.
+The dashboard reads `logs/predictions.csv`, which is generated at runtime by the live prediction pipeline and is intentionally not committed. On a fresh checkout, the dashboard opens with an informative empty state instead of requiring this file. Start live prediction to create the log and populate dashboard history. The dashboard does not itself access the webcam.
 
 ## Tests
 
@@ -165,6 +165,7 @@ Latest successful main-branch GitHub Actions run verified on 1 December 2026: [r
 
 - Record the historical training command, training data version and model hash whenever the committed `.pkl` is regenerated. The original provenance of the currently committed artifact remains unknown.
 - Run a real webcam session on a supported local machine. Hardware access is not available in GitHub-hosted CI. Data collection and live prediction resolve project asset paths relative to the script, so they do not depend on the terminal's current directory.
+- Prediction history is local runtime output. The dashboard handles a missing or empty log; generate predictions before expecting historical charts and records.
 - Validate the Streamlit deployment separately. A successful local smoke test does not prove the hosted URL is live.
 - Review dependency compatibility for the local webcam stack before changing pinned package versions.
 - Obtain an independent security and privacy review before collecting or publishing identifiable camera data.

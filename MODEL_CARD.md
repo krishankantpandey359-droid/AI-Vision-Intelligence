@@ -14,7 +14,7 @@
 
 ## Current CI evaluation
 
-The original detailed two-model metrics below were produced by GitHub Actions run [44596649004](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/44596649004). A later post-merge validation run is [48317910068](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/48317910068). The detailed metrics below remain attributed to the original run; the later validation link is provided for workflow status and is not presented as a replacement metrics artifact. The original run evaluated:
+The original detailed two-model metrics below were produced by GitHub Actions run [44596649004](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/44596649004). A later post-merge validation run is [48338852617](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/48338852617). For the latest status, use the [live Actions history](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions). The detailed metrics below remain attributed to the original run; the later validation link is provided for workflow status and is not presented as a replacement metrics artifact. The original run evaluated:
 
 1. The committed `models/gesture_random_forest.pkl` before the workflow retrained anything.
 2. A fresh Random Forest trained by `src/save_model.py` during the same run.

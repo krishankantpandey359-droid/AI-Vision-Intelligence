@@ -29,7 +29,7 @@ def test_committed_model_provenance_does_not_invent_training_history(tmp_path, m
     model.write_bytes(b"historical-model")
     dataset.write_text("x,label\n0,fist\n", encoding="utf-8")
 
-    monkeypatch.delenv("GITHUB_SHA", raising=False)
+    monkeypatch.setenv("GITHUB_SHA", "test-evaluation-sha")
     record = build_model_provenance(
         model_path=model,
         dataset_paths={"engineered_features": dataset},
@@ -42,6 +42,7 @@ def test_committed_model_provenance_does_not_invent_training_history(tmp_path, m
     assert record["training"]["script"] is None
     assert record["training"]["parameters"] is None
     assert record["training"]["code_revision"] is None
+    assert record["evaluation_code_revision"] == "test-evaluation-sha"
     assert record["model_artifact"]["sha256"] == hashlib.sha256(b"historical-model").hexdigest()
     assert record["datasets"]["engineered_features"]["sha256"] == hashlib.sha256(dataset.read_bytes()).hexdigest()
 

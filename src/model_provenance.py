@@ -50,6 +50,9 @@ def build_model_provenance(
     if training_status == "historical_training_provenance_unavailable":
         training_script = None
         training_parameters = None
+        training_code_revision = None
+    else:
+        training_code_revision = code_revision or os.getenv("GITHUB_SHA")
 
     datasets: dict[str, dict[str, Any]] = {}
     for label, dataset_path in sorted(dataset_paths.items()):
@@ -66,6 +69,7 @@ def build_model_provenance(
     return {
         "artifact_role": artifact_role,
         "recorded_at_utc": now,
+        "evaluation_code_revision": os.getenv("GITHUB_SHA"),
         "model_artifact": {
             "file_name": model_file.name,
             "file_size_bytes": model_file.stat().st_size,
@@ -76,7 +80,7 @@ def build_model_provenance(
             "status": training_status,
             "script": training_script,
             "parameters": training_parameters,
-            "code_revision": code_revision or os.getenv("GITHUB_SHA"),
+            "code_revision": training_code_revision,
         },
         "datasets": datasets,
         "environment": {

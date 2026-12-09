@@ -125,7 +125,9 @@ pytest -q tests/
 
 GitHub Actions evaluates the committed model first, runs the tests, retrains a fresh Random Forest, saves separate held-out metrics and confusion matrices for both models, and smoke-tests the Streamlit dashboard. The retrained model is a CI-runner artifact and is not automatically committed.
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47516169457](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/47516169457). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+## GitHub Actions validation
+
+Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/workflows/python-checks.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
 
 ## Repository structure
 

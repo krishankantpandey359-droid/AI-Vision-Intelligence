@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "requirements.txt"
       - "dashboard/**"
       - "tests/**"
       - "data/**"
@@ -34,7 +35,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip pandas numpy scikit-learn streamlit pytest joblib
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest==9.2.0
       - name: Compile Python files
         run: python -m compileall -q src dashboard tests
       - name: Validate and evaluate committed model artifact
@@ -91,8 +94,10 @@ jobs:
           path: |
             outputs/committed_model/metrics.json
             outputs/committed_model/confusion_matrix.csv
+            outputs/committed_model/model_provenance.json
             outputs/retrained_model/metrics.json
             outputs/retrained_model/confusion_matrix.csv
+            outputs/retrained_model/model_provenance.json
             outputs/model_evaluation.json
           if-no-files-found: error
           retention-days: 14

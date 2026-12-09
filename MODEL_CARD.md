@@ -14,7 +14,7 @@
 
 ## Current CI evaluation
 
-The original detailed two-model metrics below were produced by GitHub Actions run [44596649004](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/44596649004). The latest post-merge validation run is [45308866069](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/45308866069). Do not treat the newer run as a replacement for the historical metric artifact unless its reports are downloaded and independently compared. The original run evaluated:
+The original detailed two-model metrics below were produced by GitHub Actions run [44596649004](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/44596649004). A later post-merge validation run is [48317910068](https://github.com/krishankantpandey359-droid/AI-Vision-Intelligence/actions/runs/48317910068). The detailed metrics below remain attributed to the original run; the later validation link is provided for workflow status and is not presented as a replacement metrics artifact. The original run evaluated:
 
 1. The committed `models/gesture_random_forest.pkl` before the workflow retrained anything.
 2. A fresh Random Forest trained by `src/save_model.py` during the same run.
@@ -30,7 +30,7 @@ Both reports used a stratified 80/20 split of the committed 1,000-row engineered
 
 Both models produced the same confusion matrix on this split:
 
-| Actual  Predicted | fist | one | open_palm | thumbs_up | two |
+| Actual / Predicted | fist | one | open_palm | thumbs_up | two |
 |---|---:|---:|---:|---:|---:|
 | fist | 39 | 0 | 1 | 0 | 0 |
 | one | 0 | 40 | 0 | 0 | 0 |
@@ -38,7 +38,7 @@ Both models produced the same confusion matrix on this split:
 | thumbs_up | 0 | 0 | 0 | 40 | 0 |
 | two | 1 | 0 | 0 | 0 | 39 |
 
-The machine-readable reports and confusion matrices are stored in the `ai-vision-heldout-evaluation` artifact for the linked run.
+The machine-readable reports and confusion matrices are stored in the `ai-vision-heldout-evaluation` artifact for the linked original run.
 
 ## Intended use
 
@@ -62,8 +62,7 @@ From the repository root, install the project dependencies and run:
 python src/save_model.py
 ```
 
-The script trains a Random Forest from the committed engineered dataset, writes a model file, and saves held-out metrics plus `outputs/retrained_model/model_provenance.json`. The sidecar fingerprints the exact model and input CSV bytes and records the environment, current code revision where available, and training parameters for that execution. The script overwrites the local model path. Review the output, preserve the evaluation report, and verify changes before committing a replacement model.
-
+The script trains a Random Forest from the committed engineered dataset, writes a model file, and saves held-out metrics plus `outputs/retrained_model/model_provenance.json`. The sidecar fingerprints the exact model and input CSV bytes and records the environment, training code revision where available, and training parameters for that execution. The committed-model evaluation sidecar keeps its historical training revision unknown and records the current evaluation revision separately. The script overwrites the local model path. Review the output, preserve the evaluation report, and verify changes before committing a replacement model.
 
 ## Independent evaluation status
 

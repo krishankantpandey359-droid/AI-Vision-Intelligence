@@ -9,6 +9,8 @@
 - Training script for a reproducible replacement: `src/save_model.py`
 - Training parameters in the current script: 200 trees, `random_state=42`
 - Feature preparation: shared wrist-relative and scale-normalized MediaPipe landmark pipeline.
+- The current committed artifact's exact-byte SHA-256 and dataset fingerprints are generated at evaluation time in `outputs/committed_model/model_provenance.json`.
+- The historical training script, parameters, date and code revision of the existing committed pickle remain unknown. The generated sidecar records this status as unavailable rather than inferring it.
 
 ## Current CI evaluation
 
@@ -60,7 +62,7 @@ From the repository root, install the project dependencies and run:
 python src/save_model.py
 ```
 
-The script trains a Random Forest from the committed engineered dataset, writes a model file, and saves held-out metrics in `outputs/retrained_model/`. The script overwrites the local model path. Review the output, preserve the evaluation report, and verify changes before committing a replacement model.
+The script trains a Random Forest from the committed engineered dataset, writes a model file, and saves held-out metrics plus `outputs/retrained_model/model_provenance.json`. The sidecar fingerprints the exact model and input CSV bytes and records the environment, current code revision where available, and training parameters for that execution. The script overwrites the local model path. Review the output, preserve the evaluation report, and verify changes before committing a replacement model.
 
 
 ## Independent evaluation status

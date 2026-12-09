@@ -2,10 +2,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import pytest
 
-from src.model_provenance import (
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from model_provenance import (
     build_model_provenance,
     sha256_file,
     write_model_provenance,

@@ -17,6 +17,7 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "requirements.txt"
       - "dashboard/**"
       - "tests/**"
       - "data/**"

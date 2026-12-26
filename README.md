@@ -176,3 +176,7 @@ Check the [GitHub Actions workflow history](https://github.com/krishankantpandey
 ## Author
 
 Srishti Pandey, MCA Data Science
+
+## Internship dataset context
+
+The working dataset used for this internship assignment was provided to me by the company during my internship. This describes how I received the data for the assignment. It does not claim that I created the underlying dataset or that the company was its original publisher. Any upstream public dataset source, attribution, and licence identified elsewhere in this README remain applicable. If the original publisher, licence, or redistribution rights are not documented, they remain unverified.
